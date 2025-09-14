@@ -1,0 +1,84 @@
+﻿@model ML.Restaurante
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<h2>Agregar Restaurante</h2>
+@using (Html.BeginForm("Form", "Restaurante", FormMethod.Post, new { @enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(model => model.IdRestaurante)
+    <div class="div-responsive">
+        <div class="col-2">
+            @Html.LabelFor(model => model.Nombre, new { @class = "fs-3" })
+        </div>
+        <div class="col-2">
+            @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control" })
+        </div>
+        <div class="col-2">
+            @Html.LabelFor(model => model.Slogan, new { @class = "fs-3" })
+        </div>
+        <div class="col-2">
+            @Html.TextBoxFor(model => model.Slogan, new { @class = "form-control" })
+        </div>
+        <div class="col-4">
+            @Html.LabelFor(model => model.Imagen, new { @class = "fs-3" })
+        </div>
+        <div class="col-4">
+            @if (Model.Imagen != null && Model.Imagen.Length > 0)
+            {
+                <h5 style="color:white;">Imagen actual:</h5>
+                <img id="img" src="data:image/*;base64,@Convert.ToBase64String(Model.Imagen)" width="200" height="200" />
+            }
+            else
+            {
+                <img id="img" src="https://previews.123rf.com/images/keltt/keltt1507/keltt150700014/42836735-icono-de-restaurante-de-estilo-para-el-men%C3%BA-con-el-plato-silueta.jpg" width="200" height="200" />
+            }
+            <br />
+            <label for="inptFileImagen" class="text-white">Selecciona una nueva imagen:</label>
+            <input type="file" accept=".png, .jpg, .jpeg" name="inptFileImagen" id="inptFileImagen" onchange="validarImagen(), visualizarImagen(this)" />
+        </div>
+
+        
+        <div class="col-4">
+            @Html.LabelFor(model => model.Descripcion, new { @class = "fs-3" })
+        </div>
+        <div class="col-4">
+            @Html.TextBoxFor(model => model.Descripcion, new { @class = "form-control" })
+        </div>
+        <br>
+       
+        <button type="submit" class="btn btn-primary"><i class="bi bi-collection"></i>Enviar</button>
+    </div>
+
+}
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+<script>
+    function validarImagen() {
+        var input = $('#inptFileImagen')[0].files[0].name.split('.').pop().toLowerCase()
+        var extensionesValidas = ['png', 'jpg', 'jpeg', 'webp']
+        var banderaImg = false;
+
+        for (var i = 0; i <= extensionesValidas.length; i++) {
+            if (input == extensionesValidas[i]) {
+                banderaImg = true
+            }
+        }
+        if (!banderaImg) {
+            alert(`Las extenciones permitidas son: ${extensionesValidas}`)
+            $('#inptFileImagen').val("");
+        }
+
+    }
+    function visualizarImagen(input) {
+        if (input.files) {
+            var reader = new FileReader();
+            reader.onload = function (elemento) {
+                $('#img').attr('src', elemento.target.result)
+            }
+            reader.readAsDataURL(input.files[0])
+        }
+    }
+</script>
